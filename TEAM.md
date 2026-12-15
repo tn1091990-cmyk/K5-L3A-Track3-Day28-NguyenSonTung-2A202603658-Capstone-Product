@@ -3,6 +3,8 @@
 - Tên nhóm: NST · Solo · ID 2A202603658
 - Mã nhóm (ghi giống hệt trong `TEAM.txt`): NST
 
+Theo hướng dẫn của giảng viên cho lớp, mỗi học viên thực hiện bài độc lập. Nguyễn Sơn Tùng phụ trách cả năm vai. Công cụ bỏ chữ A trong MSHV 2A202603658, lấy chữ số cuối 8 để chọn lát cắt `timeout` (B4). Xem [phân tích cá nhân](submission/INDIVIDUAL/2202603658.md). Kiểm tra sĩ số trong CP0 và `submit-check` vẫn yêu cầu tối thiểu ba người theo mẫu bài nhóm.
+
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
 | Nguyễn Sơn Tùng | 2202603658 | P1–P5 | CP0–CP6 |
