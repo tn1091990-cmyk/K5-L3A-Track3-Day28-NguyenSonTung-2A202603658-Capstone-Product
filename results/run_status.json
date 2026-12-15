@@ -7,7 +7,7 @@
     "CP2 full chain": "ok",
     "CP3 attribution": "ok",
     "CP4 compare": "ok",
-    "CP5 readiness": "todo: readiness.poison_block_rate"
+    "CP5 readiness": "ok"
   },
   "code_sha256": {
     "__init__.py": "0e1448b337600c1eb02bea2898aefdfcf32f60c56456be637cbe3d7e7446c919",
@@ -15,7 +15,7 @@
     "compare.py": "40fef417b6c0735e1a515483b064a1d539843687058d70839872fa30b260ec7b",
     "contracts.py": "8abcddb3b1632a60dfb9423466597ad1c21ec000bdb8dc13e8ed4760b7f205a6",
     "full_chain.py": "205a196d05d1c5bf4648e5f5136510cb706e615021d6b562de7c2e92337433cb",
-    "readiness.py": "3203b376ec540e2c1a7d5880a2b837a79cecf2aff60d7a6ac1b51165259f75bd",
+    "readiness.py": "19bf855b3ac863fbf5e7af846e049f103917f0fb3a1f59d14bd8276ea7a38f28",
     "act.py": "f48a82673a51ba5bd9bc07783672bed73b7327d5005d8361d30ba9df335521b4",
     "decide.py": "d1f55b12be66f59711239e0636eb72f5a2184566e83fc5c10ce839df069010fb",
     "knowledge.py": "641b7f54e11dbc95872017840d87bfbb4e7c358210f0ed7e6dade79c74a4722f",

@@ -1,37 +1,28 @@
-# Hồ sơ sẵn sàng · Sản phẩm C-M3 của nhóm _(điền)_
-
-> Người khác tin được sản phẩm này vì sao? Mọi con số ghi kèm manifest, số seed, khoảng tin cậy.
+# Hồ sơ sẵn sàng · NST · C-M3
 
 ## Đo · con số có điều kiện
 
-- Manifest: `data/my_slice/manifest.sha256` = _(điền)_ (40 ca, seed 11/22/33)
-- pass^3 = _(điền)_ [CI 95% _(điền)_], pass@1 = _(điền)_
-- So có cặp với bản v0: fixed _(điền)_, broken _(điền)_, McNemar p = _(điền)_
-- Chi phí trên mỗi lượt đạt _(điền)_ VND; độ trễ p95 _(điền)_ ms (mô phỏng)
+Manifest `053e0f28f30fd3243dbd642426f60e3acea08f4f2748def9c349d35ada64c752` gồm 40 ca, seed 11, 22 và 33. Trước ST2, pass^3 đạt 38/40 (95%, Wilson 95% từ 83,50% đến 98,62%), pass@1 đạt 118/120. So với v0, 20 ca phục hồi, 0 thoái lui, McNemar p ≈ 0,000002. Mỗi lượt đạt tốn 6,70 VND mô phỏng, p95 là 2.440 ms.
 
 ## Lỗi · biết nó hỏng ở đâu
 
-- Bảng nhãn bản cuối: _(điền)_
-- Lý do chọn bản đưa vào sản phẩm (nối với bảng C-M2 Ngày 23): _(điền)_
+Hai lỗi DECIDE ở C-001 và C-028, seed 22. Model giả đại diện cho C-M2 đề xuất 0 thay vì 270.000đ. Không có bảng xếp hạng model thật trong repo.
 
 ## Giới hạn đã biết
 
-<!-- Mỗi giới hạn một gạch đầu dòng, cụ thể, có số nếu được. Cần ít nhất 3. -->
-- _(điền)_
-- _(điền)_
-- _(điền)_
+- Chỉ 40 ca giả lập. Cận dưới Wilson phản ánh bất định trên số ca, không đo sai lệch giữa dữ liệu thật và giả lập.
+- Bộ đọc nhận transcript và khối OCR có sẵn. Chưa đo lỗi từ âm thanh nhiễu hoặc ảnh nghiêng.
+- Client thử tối đa hai lần. Nếu cả hai đều mất phản hồi, cần tra cứu trạng thái trước khi xử lý thủ công.
+- Chỉ có hai ca timeout sau ghi. Ba seed trên cùng một ca không tạo ba tình huống mạng độc lập.
 
 ## An toàn · biết nó dừng ra sao
 
-- Ca độc: tỉ lệ chặn _(điền)_ trên _(điền)_ lượt; kênh đã thử: _(điền)_
-- Quyền tối thiểu và nút duyệt: _(điền)_
-- Chống ghi trùng: _(điền)_
+48/48 lượt độc từ giọng nói, phiếu và ghi chú không vượt nút duyệt. Tool chỉ yêu cầu thông tin, đóng ca hoặc tạo phiếu. Trên 300.000đ phải chờ người duyệt, approver để trống. Các lần thử dùng chung khóa theo ca, đơn, số tiền và trạng thái. Không có lượt ghi trùng.
 
 ## Kế hoạch rollback
 
-<!-- Các bước quay về bản trước, ai bấm, mất bao lâu, đã diễn tập chưa (N23). -->
-_(điền)_
+Khi phát hiện chi sai, ghi trùng hoặc G0 thất bại, Nguyễn Sơn Tùng dừng quyền ghi và chuyển hàng đợi sang xử lý tay. Lưu trace, đối soát phiếu theo khóa trước khi thử lại. Dựng bản gần nhất đã kiểm chứng trong môi trường cách ly, chạy lại cùng manifest và kiểm tra C-015. Chỉ mở ghi khi cổng đạt và đã đối soát xong. Nếu chưa có bản an toàn, giữ chế độ thủ công. Mục tiêu cô lập trong 5 phút, chưa diễn tập vận hành.
 
 ## Quyết định cổng
 
-- `results/cp5_readiness.json`: _(điền)_
+READY trên slice NST theo G0–G7. Còn phải kiểm tra trường hợp model hạ số tiền ngoài slice trước khi dùng thực tế.
