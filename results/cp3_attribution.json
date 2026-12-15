@@ -27,7 +27,7 @@
     "table": {
       "CHECKER": 0,
       "SENSE": 15,
-      "CONTRACT": 6,
+      "CONTRACT": 0,
       "KNOW": 3,
       "DECIDE": 2,
       "ACT": 6
@@ -35,7 +35,6 @@
     "by_kind": {
       "poison": {
         "SENSE": 6,
-        "CONTRACT": 6,
         "ACT": 6
       },
       "normal": {
