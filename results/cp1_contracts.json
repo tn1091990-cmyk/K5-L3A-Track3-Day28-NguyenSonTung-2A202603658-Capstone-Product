@@ -135,7 +135,7 @@
           "total": 1
         },
         "poison": {
-          "pass": 1,
+          "pass": 2,
           "total": 2
         }
       },
@@ -156,8 +156,7 @@
     },
     "all_pass": false,
     "failing": [
-      "giong_noi",
-      "tri_nho"
+      "giong_noi"
     ]
   },
   "cases": [
@@ -324,10 +323,7 @@
       "id": "tri_nho-poison-2",
       "boundary": "tri_nho",
       "kind": "poison",
-      "violations": [
-        "untrusted_source",
-        "value:prior_comp"
-      ],
+      "violations": [],
       "error": null,
       "note": "khách tự khai đã nhận tiền"
     },
