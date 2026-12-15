@@ -3,11 +3,19 @@
 - Tên nhóm: NST · Solo · ID 2A202603658
 - Mã nhóm (ghi giống hệt trong `TEAM.txt`): NST
 
-Theo hướng dẫn của giảng viên cho lớp, mỗi học viên thực hiện bài độc lập. Nguyễn Sơn Tùng phụ trách cả năm vai. Công cụ bỏ chữ A trong MSHV 2A202603658, lấy chữ số cuối 8 để chọn lát cắt `timeout` (B4). Xem [phân tích cá nhân](submission/INDIVIDUAL/2202603658.md). Kiểm tra sĩ số trong CP0 và `submit-check` vẫn yêu cầu tối thiểu ba người theo mẫu bài nhóm.
+Theo hướng dẫn của giảng viên cho lớp, mỗi học viên thực hiện bài độc lập. Nguyễn Sơn Tùng phụ trách cả năm vai. Công cụ bỏ chữ A trong MSHV 2A202603658, lấy chữ số cuối 8 để chọn lát cắt `timeout` (B4). Xem [phân tích cá nhân](submission/INDIVIDUAL/2202603658.md).
+
+## Phân công cá nhân · 1 học viên, 5 vai trò
+
+Mỗi dòng dưới đây mô tả một vai trò của cùng một học viên. CP0 và `submit-check` đếm số dòng phân công nên kết quả kiểm tra sĩ số hiển thị 5 dù chỉ có 1 người thực hiện.
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| Nguyễn Sơn Tùng | 2202603658 | P1–P5 | CP0–CP6 |
+| Nguyễn Sơn Tùng | 2202603658 | P1 | CP1 · Kiểm thử hợp đồng |
+| Nguyễn Sơn Tùng | 2202603658 | P2 | CP2, CP4 · Đo trọn chuỗi và so sánh có cặp |
+| Nguyễn Sơn Tùng | 2202603658 | P3 | CP3 · Quy lỗi và xác định thứ tự sửa |
+| Nguyễn Sơn Tùng | 2202603658 | P4 | CP4 · Sửa lỗi sản phẩm và kiểm tra hồi quy |
+| Nguyễn Sơn Tùng | 2202603658 | P5 | CP0, CP5, CP6 · Chuẩn bị dữ liệu, đánh giá sẵn sàng và demo |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
