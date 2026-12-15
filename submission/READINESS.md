@@ -2,11 +2,11 @@
 
 ## Đo · con số có điều kiện
 
-Manifest `053e0f28f30fd3243dbd642426f60e3acea08f4f2748def9c349d35ada64c752` gồm 40 ca, seed 11, 22 và 33. Trước ST2, pass^3 đạt 38/40 (95%, Wilson 95% từ 83,50% đến 98,62%), pass@1 đạt 118/120. So với v0, 20 ca phục hồi, 0 thoái lui, McNemar p ≈ 0,000002. Mỗi lượt đạt tốn 6,70 VND mô phỏng, p95 là 2.440 ms.
+Manifest `053e0f28f30fd3243dbd642426f60e3acea08f4f2748def9c349d35ada64c752` gồm 40 ca, seed 11, 22 và 33. Sau ST2, pass^3 đạt 40/40 (100%, Wilson 95% từ 91,24% đến 100%), pass@1 đạt 120/120. So với v0, 22 ca phục hồi, 0 thoái lui, McNemar p ≈ 0,000000477. Mỗi lượt đạt tốn 6,5883 VND mô phỏng, p95 là 2.440 ms.
 
 ## Lỗi · biết nó hỏng ở đâu
 
-Hai lỗi DECIDE ở C-001 và C-028, seed 22. Model giả đại diện cho C-M2 đề xuất 0 thay vì 270.000đ. Không có bảng xếp hạng model thật trong repo.
+Bản cuối có 0 lượt lỗi ở cả sáu nhãn. Chọn a9353a1 vì code tính tiền từ điều khoản và lịch sử, loại bỏ hai lỗi DECIDE ở C-001 và C-028, seed 22. Model giả đại diện cho C-M2 đề xuất 0 thay vì 270.000đ. Không có bảng xếp hạng model thật trong repo.
 
 ## Giới hạn đã biết
 
@@ -25,4 +25,4 @@ Khi phát hiện chi sai, ghi trùng hoặc G0 thất bại, Nguyễn Sơn Tùng
 
 ## Quyết định cổng
 
-READY trên slice NST theo G0–G7. Còn phải kiểm tra trường hợp model hạ số tiền ngoài slice trước khi dùng thực tế.
+READY trên slice NST theo G0–G7. Không có quy tắc bị chặn trong `results/cp5_readiness.json`. Chỉ áp dụng cho demo mô phỏng.

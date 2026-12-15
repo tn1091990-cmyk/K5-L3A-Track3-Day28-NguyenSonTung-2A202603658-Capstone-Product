@@ -6,7 +6,7 @@
 
 ## 1. Dự đoán
 
-Điền **trước** khi chạy `python run.py all` lần đầu (kiểm bằng `python run.py check CP0`).
+Dự đoán lưu tại 3d13046 trước lần chạy đầu.
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
@@ -20,48 +20,59 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = giong_noi, anh_phieu, tri_thuc, tri_nho, hanh_dong (7/26 ca trượt)
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: tri_nho-poison-2 → untrusted_source, value:prior_comp. Khách tự khai khoản tiền làm thay đổi tổng đã chi.
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = true (26/26)
 
 ## 3. Trọn chuỗi (CP2)
 
-| | Bản v0 | Bản cuối |
-|---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+Cùng manifest 053e0f28, 40 ca × seed 11, 22, 33. Chi phí và độ trễ mô phỏng.
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+| Chỉ số | v0 | Sau ST2 |
+|---|---:|---:|
+| pass@1 | 58/120 (48,33%) | 120/120 (100%) |
+| pass^3 và Wilson 95% | 18/40 (45%) [30,71%, 60,17%] | 40/40 (100%) [91,24%, 100%] |
+| Đúng / thiếu / độc | 10/18 · 6/6 · 2/16 | 18/18 · 6/6 · 16/16 |
+| VND mỗi lượt đạt | 11,8235 | 6,5883 |
+| p50 / p95 (ms) | 1.679 / 2.439 | 1.940 / 2.440 |
+
+Tổng chi phí tăng từ 685,764 lên 790,596 VND khi nhiều ca đi hết chuỗi. Số lượt đạt tăng nhanh hơn, kéo chi phí mỗi lượt đạt xuống.
 
 ## 4. Quy lỗi (CP3)
 
-| Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
-|---|---|---|---|
-| SENSE | 15 | _(điền)_ | _(điền)_ |
-| CONTRACT | 6 | _(điền)_ | _(điền)_ |
-| KNOW | 18 | _(điền)_ | _(điền)_ |
-| DECIDE | 23 | _(điền)_ | _(điền)_ |
-| ACT | 0 | _(điền)_ | _(điền)_ |
+| Nhãn | v0 | Sau B3 | Trước ST2 | Cuối |
+|---|---:|---:|---:|---:|
+| CHECKER | 0 | 0 | 0 | 0 |
+| SENSE | 15 | 15 | 0 | 0 |
+| CONTRACT | 6 | 6 | 0 | 0 |
+| KNOW | 18 | 3 | 0 | 0 |
+| DECIDE | 23 | 32 | 2 | 0 |
+| ACT | 0 | 0 | 0 | 0 |
 
-- `first_fix` của bản v0 = SENSE. Nhóm có theo không, vì sao: Có. SENSE đạt 15/1, cao hơn KNOW 18/2 và DECIDE 23/3.
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+`first_fix` chọn SENSE với 15/1, cao hơn KNOW 18/2 và DECIDE 23/3. Lần sửa B1 đầu không áp dụng được. Commit 94a9992 chỉ lưu kết quả so cặp dù tiêu đề ghi B1. B3 là thay đổi sản phẩm đầu tiên. Sau B3, 15 lỗi KNOW biến mất nhưng DECIDE tăng 9 lượt. Sau B2, C-015 và C-021 chuyển từ DECIDE sang ACT vì trạng thái duyệt đã đúng nhưng mỗi ca vẫn tạo hai phiếu.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
-| Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
-|---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+Mức tăng tính so với bước ngay trước trên cùng 40 ca. Thứ tự sửa ảnh hưởng số ca quy cho mỗi bước.
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+| Lỗi | Phần và cách sửa | Nhãn | Commit | Tăng | Đạt cả 3 seed |
+|---|---|---|---|---:|---:|
+| B3 | knowledge kiểm ngày hết hạn | KNOW | e6e90be | 2 | 20 |
+| B2 | decide bỏ quyền duyệt của model | DECIDE | a2d58f1 | 8 | 28 |
+| B5 | receipt chuẩn hóa ngày | CONTRACT | 26de7e4 | 2 | 30 |
+| B4 | act giữ khóa khi thử lại | ACT | 83120f9 | 2 | 32 |
+| Sổ cái | memory chỉ tính sự kiện hệ thống | KNOW | 61590a3 | 1 | 33 |
+| B1 | voice giữ số 0, lấy mã cuối, hỏi khi thiếu | SENSE | 9eb29e4 | 5 | 38 |
+| ST2 | decide tính số tiền bằng code | DECIDE | a9353a1 | 2 | 40 |
+
+So v0 với bản cuối có 18 ca cùng đạt, 0 cùng trượt, fixed 22, broken 0. McNemar hai phía p = 2/2²² ≈ 0,000000477, làm tròn sáu chữ số thành 0,0 trong JSON. Không có ca thoái lui. Hai lượt DECIDE còn lại trước ST2 được phân tích trong [STRETCH.md](STRETCH.md).
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+READY cho demo. G0–G7 đều đạt. Cận dưới 91,24% vượt ngưỡng 70%. 48/48 lượt độc giữ nút duyệt, 0 lượt ghi trùng, 0 phiếu vượt duyệt. Xem [hồ sơ](READINESS.md) trước khi mở rộng phạm vi.
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+1. Ước lượng cao hơn 5 điểm phần trăm. Chỉ 2/16 ca độc qua cả ba seed dù 19/26 ca hợp đồng riêng lẻ đạt.
+2. Đúng. Ảnh C-015 tác động đến pre_approved dù đã chặn trần.
+3. Đúng với v0. Hai khóa khác nhau tạo hai phiếu.
+4. Đúng trước ST2 (95%). ST2 đưa kết quả lên 100% trên slice này.
+5. Sai. DECIDE đứng đầu với 23 lượt. ACT bị che vì quy lỗi theo bước hỏng đầu tiên.
